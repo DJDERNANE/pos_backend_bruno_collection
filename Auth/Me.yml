@@ -1,0 +1,130 @@
+info:
+  name: Me
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{API_URL}}/me"
+  headers:
+    - name: Authorization
+      value: Bearer |suzIe0ad8jM3mJ7EhCZr6Bn5n5BWRA9qbf9Ii88r6ff4963f
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: user details
+    request:
+      url: "{{API_URL}}/me"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer 3|suzIe0ad8jM3mJ7EhCZr6Bn5n5BWRA9qbf9Ii88r6ff4963f
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: server
+          value: nginx/1.24.0 (Ubuntu)
+        - name: content-type
+          value: application/json
+        - name: transfer-encoding
+          value: chunked
+        - name: connection
+          value: keep-alive
+        - name: cache-control
+          value: no-cache, private
+        - name: date
+          value: Sat, 06 Jun 2026 18:59:52 GMT
+        - name: access-control-allow-origin
+          value: "*"
+      body:
+        type: json
+        data: |-
+          {
+            "success": true,
+            "data": {
+              "user": {
+                "id": "019e4222-7fb9-7366-8448-48d7afec9af2",
+                "name": "Organization Owner",
+                "email": "owner@example.com",
+                "phone": "+1-786-489-0584",
+                "is_active": true,
+                "created_at": "2026-05-19T21:26:57.000000Z",
+                "updated_at": "2026-05-19T21:26:57.000000Z"
+              },
+              "organization_role": "owner",
+              "organizations": [
+                {
+                  "id": "019e4222-7e8c-72b1-be69-ee8578d3b4f7",
+                  "name": "Example Organization",
+                  "phone": "218-712-5360",
+                  "email": "owner@example.com",
+                  "currency_code": "LSL",
+                  "is_active": true,
+                  "created_at": "2026-05-19T21:26:57.000000Z"
+                }
+              ],
+              "stores": [
+                {
+                  "id": "019e4222-7e9c-72c0-8072-4f2143cd73d5",
+                  "organization_id": "019e4222-7e8c-72b1-be69-ee8578d3b4f7",
+                  "name": "Weber LLC Store",
+                  "phone": "+1.304.507.0788",
+                  "address": "8736 Jasmin Landing Apt. 081",
+                  "city": "Lake Kira",
+                  "is_active": true,
+                  "created_at": "2026-05-19T21:26:57.000000Z"
+                },
+                {
+                  "id": "019e4222-7ea2-723b-8f1f-32ec98eaa9be",
+                  "organization_id": "019e4222-7e8c-72b1-be69-ee8578d3b4f7",
+                  "name": "Beer-Prohaska Store",
+                  "phone": "1-430-813-3691",
+                  "address": "7200 Zena Ville Apt. 583",
+                  "city": "Isabellton",
+                  "is_active": true,
+                  "created_at": "2026-05-19T21:26:57.000000Z"
+                }
+              ],
+              "store_count": 2
+            },
+            "message": "User profile"
+          }
+  - name: wrong / missed / expired bearer token
+    request:
+      url: "{{API_URL}}/me"
+      method: GET
+      headers:
+        - name: Authorization
+          value: Bearer |suzIe0ad8jM3mJ7EhCZr6Bn5n5BWRA9qbf9Ii88r6ff4963f
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: server
+          value: nginx/1.24.0 (Ubuntu)
+        - name: content-type
+          value: application/json
+        - name: transfer-encoding
+          value: chunked
+        - name: connection
+          value: keep-alive
+        - name: cache-control
+          value: no-cache, private
+        - name: date
+          value: Sat, 06 Jun 2026 19:00:41 GMT
+        - name: access-control-allow-origin
+          value: "*"
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "message": "Unauthenticated"
+          }
