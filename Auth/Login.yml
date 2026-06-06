@@ -1,0 +1,134 @@
+info:
+  name: Login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{API_URL}}/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "owner@example.com",
+        "password" : "password"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: login success
+    request:
+      url: https://pos.electroone.app/api/v1/auth/login
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "email": "owner@example.com",
+            "password" : "password"
+          }
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: server
+          value: nginx/1.24.0 (Ubuntu)
+        - name: content-type
+          value: application/json
+        - name: transfer-encoding
+          value: chunked
+        - name: connection
+          value: keep-alive
+        - name: cache-control
+          value: no-cache, private
+        - name: date
+          value: Sat, 06 Jun 2026 18:48:58 GMT
+        - name: access-control-allow-origin
+          value: "*"
+      body:
+        type: json
+        data: |-
+          {
+            "success": true,
+            "data": {
+              "token": "1|lPR714YB7z8A9mckHBL1YxIxfziJzobg2qrLSdCjb6afbdb8",
+              "user": {
+                "id": "019e4222-7fb9-7366-8448-48d7afec9af2",
+                "name": "Organization Owner",
+                "email": "owner@example.com",
+                "phone": "+1-786-489-0584",
+                "is_active": true,
+                "created_at": "2026-05-19T21:26:57.000000Z",
+                "updated_at": "2026-05-19T21:26:57.000000Z"
+              },
+              "organization_role": "owner",
+              "stores": [
+                {
+                  "id": "019e4222-7e9c-72c0-8072-4f2143cd73d5",
+                  "organization_id": "019e4222-7e8c-72b1-be69-ee8578d3b4f7",
+                  "name": "Weber LLC Store",
+                  "phone": "+1.304.507.0788",
+                  "address": "8736 Jasmin Landing Apt. 081",
+                  "city": "Lake Kira",
+                  "is_active": true,
+                  "created_at": "2026-05-19T21:26:57.000000Z"
+                },
+                {
+                  "id": "019e4222-7ea2-723b-8f1f-32ec98eaa9be",
+                  "organization_id": "019e4222-7e8c-72b1-be69-ee8578d3b4f7",
+                  "name": "Beer-Prohaska Store",
+                  "phone": "1-430-813-3691",
+                  "address": "7200 Zena Ville Apt. 583",
+                  "city": "Isabellton",
+                  "is_active": true,
+                  "created_at": "2026-05-19T21:26:57.000000Z"
+                }
+              ],
+              "store_count": 2,
+              "redirect": "select-store"
+            },
+            "message": "Login successful"
+          }
+  - name: invalid credential
+    request:
+      url: https://pos.electroone.app/api/v1/auth/login
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "email": "owner@example.com",
+            "password" : "password123"
+          }
+    response:
+      status: 401
+      statusText: Unauthorized
+      headers:
+        - name: server
+          value: nginx/1.24.0 (Ubuntu)
+        - name: content-type
+          value: application/json
+        - name: transfer-encoding
+          value: chunked
+        - name: connection
+          value: keep-alive
+        - name: cache-control
+          value: no-cache, private
+        - name: date
+          value: Sat, 06 Jun 2026 18:49:50 GMT
+        - name: access-control-allow-origin
+          value: "*"
+      body:
+        type: json
+        data: |-
+          {
+            "success": false,
+            "data": [],
+            "message": "Invalid credentials"
+          }
